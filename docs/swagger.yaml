@@ -1,0 +1,804 @@
+basePath: /
+definitions:
+  dto.DeleteProductsResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  dto.GetCategoriesWithProducts:
+    properties:
+      Products:
+        items:
+          $ref: '#/definitions/dto.GetProductsCategory'
+        type: array
+      created_at:
+        type: string
+      id:
+        type: integer
+      sold_product_amount:
+        type: integer
+      type:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.GetProduct:
+    properties:
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+    type: object
+  dto.GetProductsCategory:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.GetTransactionAdmin:
+    properties:
+      id:
+        type: integer
+      product:
+        $ref: '#/definitions/entity.Product'
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      total_price:
+        type: integer
+      user:
+        $ref: '#/definitions/dto.TransactionUser'
+      user_id:
+        type: integer
+    type: object
+  dto.GetTransactionUser:
+    properties:
+      id:
+        type: integer
+      product:
+        $ref: '#/definitions/entity.Product'
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      total_price:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.LoginResponse:
+    properties:
+      token:
+        type: string
+    type: object
+  dto.NewCategoryRequest:
+    properties:
+      type:
+        type: string
+    required:
+    - type
+    type: object
+  dto.NewCategoryResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      sold_product_amount:
+        type: integer
+      type:
+        type: string
+    type: object
+  dto.NewProductRequest:
+    properties:
+      category_id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+    required:
+    - price
+    - stock
+    - title
+    type: object
+  dto.NewProductResponse:
+    properties:
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+    type: object
+  dto.NewTransactionHistoryRequest:
+    properties:
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      userID:
+        type: integer
+    required:
+    - product_id
+    - quantity
+    type: object
+  dto.NewTransactionHistoryResponse:
+    properties:
+      product_title:
+        type: string
+      quantity:
+        type: integer
+      total_price:
+        type: integer
+    type: object
+  dto.NewUserRequest:
+    properties:
+      email:
+        type: string
+      full_name:
+        type: string
+      password:
+        minLength: 6
+        type: string
+    required:
+    - email
+    - full_name
+    - password
+    type: object
+  dto.NewUserResponse:
+    properties:
+      balance:
+        type: integer
+      created_at:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+      password:
+        type: string
+    type: object
+  dto.TopUpRequest:
+    properties:
+      balance:
+        type: integer
+      id:
+        type: integer
+    required:
+    - balance
+    type: object
+  dto.TopUpResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  dto.TransactionHistoryBill:
+    properties:
+      message:
+        type: string
+      transaction_bill:
+        $ref: '#/definitions/dto.NewTransactionHistoryResponse'
+    type: object
+  dto.TransactionUser:
+    properties:
+      balance:
+        type: integer
+      createdAt:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  dto.UpdateCategoryResponse:
+    properties:
+      id:
+        type: integer
+      sold_product_amount:
+        type: integer
+      type:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.UpdateProductRequest:
+    properties:
+      category_id:
+        type: integer
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+    required:
+    - price
+    - stock
+    - title
+    type: object
+  dto.UpdateProductResponse:
+    properties:
+      product:
+        $ref: '#/definitions/dto.UpdatedProduct'
+    type: object
+  dto.UpdatedProduct:
+    properties:
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+      updated__at:
+        type: string
+    type: object
+  entity.Product:
+    properties:
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      stock:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  errs.ErrorData:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+      status:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact:
+    name: Kelompok 3 GLNG-KS07
+  description: API backend untuk Toko Belanja (Hacktiv8 Final Project 4)
+  title: Toko Belanja Golang API
+  version: "1.0"
+paths:
+  /categories/:
+    get:
+      description: Mengambil semua kategori beserta produk di dalamnya (admin saja)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.GetCategoriesWithProducts'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: List kategori
+      tags:
+      - Categories
+    post:
+      consumes:
+      - application/json
+      description: Membuat kategori baru (admin saja)
+      parameters:
+      - description: Payload Kategori
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.NewCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.NewCategoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Buat kategori baru
+      tags:
+      - Categories
+  /categories/{categoryId}:
+    delete:
+      description: Hapus kategori (admin saja)
+      parameters:
+      - description: ID Kategori
+        in: path
+        name: categoryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Hapus kategori
+      tags:
+      - Categories
+    patch:
+      consumes:
+      - application/json
+      description: Update data kategori (admin saja)
+      parameters:
+      - description: ID Kategori
+        in: path
+        name: categoryId
+        required: true
+        type: integer
+      - description: Payload Kategori
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.NewCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UpdateCategoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Update kategori
+      tags:
+      - Categories
+  /products/:
+    get:
+      description: Mengambil semua produk (butuh auth)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.GetProduct'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: List produk
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: Membuat produk baru (admin saja)
+      parameters:
+      - description: Payload Produk
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.NewProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.NewProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Buat produk baru
+      tags:
+      - Products
+  /products/{productId}:
+    delete:
+      description: Hapus produk (admin saja)
+      parameters:
+      - description: ID Produk
+        in: path
+        name: productId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.DeleteProductsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Hapus produk
+      tags:
+      - Products
+    put:
+      consumes:
+      - application/json
+      description: Update data produk (admin saja)
+      parameters:
+      - description: ID Produk
+        in: path
+        name: productId
+        required: true
+        type: integer
+      - description: Payload Produk
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UpdateProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Update produk
+      tags:
+      - Products
+  /transactions/:
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat transaksi: mengurangi saldo, mengurangi stok, menambah
+        sold_product_amount kategori'
+      parameters:
+      - description: Payload Transaksi
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.NewTransactionHistoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.TransactionHistoryBill'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Buat transaksi pembelian
+      tags:
+      - Transactions
+  /transactions/my-transactions:
+    get:
+      description: Mengambil transaksi milik user yang login
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.GetTransactionUser'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Daftar transaksi saya
+      tags:
+      - Transactions
+  /transactions/user-transactions:
+    get:
+      description: Mengambil semua transaksi (admin saja)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.GetTransactionAdmin'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Daftar transaksi semua user
+      tags:
+      - Transactions
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: Login dan mendapatkan JWT token untuk akses endpoint terlindungi
+      parameters:
+      - description: Payload Login
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      summary: Login user
+      tags:
+      - Users
+  /users/register:
+    post:
+      consumes:
+      - application/json
+      description: Mendaftarkan user baru dengan email unik dan password di-hash
+      parameters:
+      - description: Payload User
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.NewUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.NewUserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      summary: Register user baru
+      tags:
+      - Users
+  /users/topup:
+    patch:
+      consumes:
+      - application/json
+      description: Menambah saldo user. Saldo maksimum setelah topup 100.000.000.
+      parameters:
+      - description: Payload Topup
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.TopUpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TopUpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errs.ErrorData'
+      security:
+      - BearerAuth: []
+      summary: Topup saldo user
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
